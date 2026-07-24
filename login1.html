@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App - Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <form class="auth-card" id="loginForm">
+        <h1>Welcome back</h1>
+        <p>Login to continue your quiz journey.</p>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required />
+        </div>
+
+        <button type="submit" class="btn-primary">Login</button>
+        <p class="link-text">New here? <a href="signup.html">Create account</a></p>
+        <div class="message" id="message"></div>
+      </form>
+    </div>
+
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const messageBox = document.getElementById("message");
+
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const users = JSON.parse(localStorage.getItem("quizUsers") || "[]");
+        const user = users.find(
+          (entry) => entry.email.toLowerCase() === email.toLowerCase() && entry.password === password
+        );
+
+        if (!user) {
+          messageBox.className = "message error";
+          messageBox.textContent = "Invalid email or password.";
+          return;
+        }
+
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
+        messageBox.className = "message success";
+        messageBox.textContent = "Login successful! Redirecting...";
+
+        setTimeout(() => {
+          window.location.href = "TODOapp.html";
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

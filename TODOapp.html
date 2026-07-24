@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List CRUD</title>
+
+    <style>
+        :root {
+            --bg: radial-gradient(circle at top left, #ed8529 0%, #e2c11e 35%, #f8ef9d 100%);
+            --card: rgba(255, 255, 255, 0.95);
+            --text: #111827;
+            --muted: #64748b;
+            --primary: #7c3aed;
+            --primary-dark: #5b21b6;
+            --accent: #a5f731;
+            --shadow: 0 22px 50px rgba(15, 23, 42, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(255,255,255,0.9), rgba(255,255,255,0) 28%),
+                linear-gradient(135deg, #fff2c5 0%, #f0d5ff 48%, #c1f6ff 100%);
+            color: var(--text);
+            position: relative;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            background: #f472b6;
+            top: -80px;
+            left: -60px;
+        }
+
+        body::after {
+            background: #38bdf8;
+            bottom: -90px;
+            right: -60px;
+        }
+
+        .todo-card {
+            width: 480px;
+            max-width: 100%;
+            background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(248,250,252,0.95));
+            border-radius: 28px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.6);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(12px);
+        }
+
+        .todo-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(59, 130, 246, 0.05));
+            pointer-events: none;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #ebe5ff;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            margin: 0;
+            color: #2f234d;
+            font-size: 28px;
+            letter-spacing: -0.02em;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            font-size: 12px;
+            border-radius: 999px;
+            box-shadow: 0 10px 25px rgba(165, 247, 50, 0.25);
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(135deg, var(--primary-dark), #d3ed12);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        input {
+            flex: 1;
+            padding: 13px 14px;
+            border: 1px solid #dbe4f0;
+            border-radius: 14px;
+            outline: none;
+            font-size: 15px;
+            background: #ffffff;
+            color: var(--text);
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
+        }
+
+        button {
+            padding: 11px 15px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), #afc906);
+            color: white;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+        }
+
+        ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #fff, #f7f2ff);
+            border: 1px solid #ebe0ff;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.08);
+        }
+
+        .task-text {
+            color: #3f315e;
+            font-size: 15px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit,
+        .delete {
+            padding: 7px 11px;
+            font-size: 12px;
+            border-radius: 10px;
+        }
+
+        .edit {
+            background: #4f9dff;
+        }
+
+        .edit:hover {
+            background: #3689e8;
+        }
+
+        .delete {
+            background: #ff6b6b;
+        }
+
+        .delete:hover {
+            background: #ef4c4c;
+        }
+    </style>
+</head>
+<body>
+    <div class="todo-card">
+        <div class="title-row">
+            <h1>TODO LIST (CRUD)</h1>
+            <button id="logoutbtn" class="logout-btn">Logout</button>
+        </div>
+
+        <div class="input-row">
+            <input type="text" id="taskinput" placeholder="Add Item...">
+            <button id="addbtn">ADD NOTE</button>
+        </div>
+
+        <ol id="tasklist"></ol>
+    </div>
+
+    <script>
+
+        const input = document.getElementById("taskinput");
+        const button = document.getElementById("addbtn");
+        const list = document.getElementById("tasklist");
+        const logoutBtn = document.getElementById("logoutbtn");
+
+        let editLi = null;
+
+        logoutBtn.addEventListener("click", function () {
+            window.location.href = "login1.html";
+        });
+
+        button.addEventListener("click", function () {
+
+            if (input.value.trim() === "") {
+                alert("Note cannot be empty");
+                return;
+            }
+
+            // UPDATE
+            if (editLi !== null) {
+                editLi.querySelector('.task-text').textContent = input.value;
+                editLi = null;
+                input.value = "";
+                button.innerText = "ADD NOTE";
+                return;
+            }
+
+            // CREATE
+            let li = document.createElement("li");
+
+            let taskText = document.createElement("span");
+            taskText.className = "task-text";
+            taskText.textContent = input.value;
+            li.appendChild(taskText);
+
+            let actions = document.createElement("div");
+            actions.className = "actions";
+
+            // EDIT BUTTON
+            let editBtn = document.createElement("button");
+            editBtn.innerText = "Edit";
+            editBtn.className = "edit";
+
+            editBtn.onclick = function () {
+                input.value = taskText.textContent;
+                editLi = li;
+                button.innerText = "UPDATE";
+            };
+
+            // DELETE BUTTON
+            let deleteBtn = document.createElement("button");
+            deleteBtn.innerText = "Delete";
+            deleteBtn.className = "delete";
+
+            deleteBtn.onclick = function () {
+                list.removeChild(li);
+
+                // If the deleted item was being edited, reset everything
+                if (editLi === li) {
+                    editLi = null;
+                    input.value = "";
+                    button.innerText = "ADD NOTE";
+                }
+            };
+
+            actions.appendChild(editBtn);
+            actions.appendChild(deleteBtn);
+            li.appendChild(actions);
+
+            // Add list item to the page
+            list.appendChild(li);
+
+            // Clear input
+            input.value = "";
+
+        });
+
+    </script>
+
+</body>
+</html>

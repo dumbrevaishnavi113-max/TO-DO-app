@@ -1,0 +1,185 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+/* Left */
+
+.left{
+    width:42%;
+    background:linear-gradient(to bottom,#fff,#fff7dd);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.logo{
+    margin:30px;
+    border:1px solid #aaa;
+    padding:10px 25px;
+    border-radius:30px;
+    font-weight:500;
+}
+
+.form-box{
+    width:70%;
+    margin-top:40px;
+}
+
+.form-box h1{
+    text-align:center;
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.form-box p{
+    text-align:center;
+    color:#777;
+    margin-bottom:35px;
+}
+
+label{
+    display:block;
+    margin:15px 0 8px;
+    color:#666;
+}
+
+input{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:40px;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+    outline:none;
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box i{
+    position:absolute;
+    right:20px;
+    top:20px;
+    color:#777;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:18px;
+    border:none;
+    border-radius:40px;
+    background:#ffd54f;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ffc107;
+}
+
+.social{
+    display:flex;
+    gap:20px;
+    margin-top:25px;
+}
+
+.social-btn{
+    background:#fff;
+    border:1px solid #ddd;
+    color:#333;
+    font-size:16px;
+}
+
+.social-btn i{
+    margin-right:8px;
+}
+
+/* Right */
+
+.right{
+    width:58%;
+    position:relative;
+    overflow:hidden;
+}
+
+.right img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.top-card{
+    position:absolute;
+    top:25px;
+    left:80px;
+    background:#ffd54f;
+    padding:15px 25px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.top-card p{
+    font-size:13px;
+    color:#555;
+}
+
+.calendar{
+    position:absolute;
+    bottom:170px;
+    left:130px;
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(8px);
+    color:white;
+    padding:20px;
+    border-radius:20px;
+    display:grid;
+    grid-template-columns:repeat(7,40px);
+    gap:10px;
+    text-align:center;
+}
+
+.calendar strong{
+    font-size:22px;
+}
+
+.meeting{
+    position:absolute;
+    bottom:60px;
+    left:90px;
+    width:250px;
+    background:white;
+    padding:18px;
+    border-radius:18px;
+}
+
+.meeting p{
+    color:#777;
+    font-size:14px;
+}
+
+.avatars{
+    margin-top:15px;
+}
+
+.avatars img{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:2px solid white;
+    margin-left:-8px;
+}
